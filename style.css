@@ -1,0 +1,57 @@
+:root{
+  --primary:#1d4ed8;
+  --card-bg:rgba(255,255,255,.16);
+  --text-color:#fff;
+  --accent:#facc15;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{
+  min-height:100vh;color:var(--text-color);padding:28px 20px;
+  background:radial-gradient(circle at top left,#38bdf8,transparent 35%),
+             linear-gradient(135deg,#0284c7,var(--primary),#172554);
+  display:flex;justify-content:center;
+}
+.container{width:100%;max-width:1050px;text-align:center}
+h1{font-size:42px;margin-bottom:22px;text-shadow:0 4px 18px rgba(0,0,0,.3)}
+.sr-only{position:absolute;left:-9999px}
+.search-bar{display:flex;justify-content:center;gap:12px;margin-bottom:26px}
+.search-bar input{
+  width:min(460px,75%);padding:16px 22px;border:2px solid rgba(255,255,255,.4);
+  border-radius:40px;outline:none;font-size:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+.search-bar button{
+  padding:16px 30px;border:none;border-radius:40px;cursor:pointer;
+  background:linear-gradient(135deg,#fde047,var(--accent));
+  font-weight:800;font-size:16px;box-shadow:0 10px 25px rgba(0,0,0,.25);
+  transition:.3s;
+}
+.search-bar button:hover{transform:scale(1.06)}
+.current-card{
+  background:var(--card-bg);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:34px;padding:36px;margin-bottom:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,.3);
+}
+.city-name{font-size:36px;letter-spacing:.5px}
+.weather-icon{font-size:88px;margin:12px;animation:float 2.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.current-temp{font-size:88px;font-weight:800;line-height:1}
+.condition{font-size:24px;margin:10px 0 22px}
+.details{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.details p{
+  background:rgba(255,255,255,.18);padding:14px 22px;
+  border-radius:18px;font-weight:600;
+}
+.forecast{display:flex;gap:15px;overflow-x:auto;padding:8px 2px 16px}
+.forecast-card{
+  min-width:125px;flex:1;background:var(--card-bg);
+  border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(12px);
+  border-radius:24px;padding:20px 10px;transition:.3s;cursor:pointer;
+}
+.forecast-card:hover{
+  transform:translateY(-10px) scale(1.04);
+  background:rgba(255,255,255,.28);
+}
+.forecast-card p{font-size:34px;margin:10px 0}
+.forecast-card p:last-child{font-size:16px;font-weight:700}
